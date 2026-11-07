@@ -245,9 +245,21 @@ async function getDatafromStream(stationName,streamUrl,picUrl,streamType){
     }
     else if(stationName==="radar_pt_978"){
        let nowPlaying = rep.split("-")
+
        parsedData.artist = nowPlaying[0]
        parsedData.title=nowPlaying[1]
        parsedData.songImgUrl=picUrl
+   }
+   else if(stationName === "rock_fm_969_gr"){
+     let nowPlaying = rep
+
+     let artistImage = rep.artistImage
+     if(artistImage[0]="/"){
+       artistImage= "https:"+artistImage
+     }
+     parsedData.artist = rep.artist
+     parsedData.title=rep.song
+     parsedData.songImgUrl=artistImage
    }
     }
 
